@@ -121,6 +121,10 @@ export const cvProfile: CvProfile = {
         'Agile Delivery',
       ],
     },
+    {
+      category: 'AI Assisted Coding',
+      items: ['Orca', 'OMP', 'Hermes Agent'],
+    },
   ],
   projects: [
     {
