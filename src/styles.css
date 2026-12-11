@@ -92,3 +92,23 @@ body {
 .hover\:border-term-hover:hover {
   border-color: rgba(88, 140, 255, 0.5);
 }
+
+/* Print-friendly CV output: hide site chrome and switch canvas to clean paper */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  app-sidebar,
+  app-back-to-top,
+  .cv-no-print {
+    display: none !important;
+  }
+}

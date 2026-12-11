@@ -1,0 +1,250 @@
+<main class="cv-page max-w-content mx-auto px-5 sm:px-6 md:px-14 pt-12 sm:pt-16 md:pt-[72px] pb-16 sm:pb-20 md:pb-[88px]">
+  <!-- Top intro + web-only action bar -->
+  <div class="cv-no-print flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+    <div class="min-w-0">
+      <div class="section-label">// curriculum vitae</div>
+      <h1 class="m-0 text-[28px] sm:text-[34px] md:text-[44px] font-bold leading-[1.08] tracking-[-0.02em]">
+        Resume<span class="text-terminal-primary">.</span>
+      </h1>
+      <p class="m-0 mt-2.5 max-w-[560px] text-[14.5px] sm:text-[15.5px] leading-[1.65] text-terminal-muted">
+        Shareable engineering CV for recruiters and hiring teams. Save as a clean PDF or copy the direct link below.
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 font-mono text-[12.5px] sm:text-[13px] shrink-0">
+      <button
+        type="button"
+        (click)="printCv()"
+        class="bg-terminal-primary text-white px-5 py-3 rounded font-medium hover:bg-terminal-primary-hover transition-colors text-center"
+      >
+        print / save pdf
+      </button>
+      <button
+        type="button"
+        (click)="copyShareLink()"
+        class="border border-term-soft text-terminal-soft px-5 py-3 rounded hover:border-terminal-blue hover:text-white transition-colors text-center"
+      >
+        {{ copied() ? 'link copied ✓' : 'copy cv link' }}
+      </button>
+      <a
+        href="https://www.linkedin.com/in/yukopangestu/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border border-term-mid text-terminal-dim px-5 py-3 rounded hover:border-terminal-blue hover:text-terminal-text transition-colors text-center"
+      >
+        linkedin ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Main CV document -->
+  <article class="cv-sheet bg-terminal-surface border border-term rounded-[10px] overflow-hidden">
+    <div class="cv-no-print">
+      <app-terminal-chrome title="yuko-pangestu.cv" />
+    </div>
+
+    <div class="cv-body px-5 sm:px-8 md:px-12 py-8 sm:py-10 md:py-12">
+      <!-- Identity Header -->
+      <header class="cv-header pb-7 sm:pb-8 border-b border-term-dim">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="min-w-0">
+            <div class="cv-badge inline-flex items-center gap-2 border border-term-strong rounded-full px-3 py-1 font-mono text-[11px] text-terminal-blue mb-4">
+              <span class="w-[7px] h-[7px] rounded-full bg-terminal-green shrink-0"></span>
+              <span>{{ profile.availability }}</span>
+            </div>
+            <h2 class="cv-name m-0 text-[30px] sm:text-[38px] md:text-[42px] font-bold leading-[1.06] tracking-[-0.02em] text-terminal-text">
+              {{ profile.name }}
+            </h2>
+            <p class="cv-role m-0 mt-2 font-mono text-[13px] sm:text-[14px] text-terminal-blue">
+              {{ profile.title }}
+            </p>
+            <p class="cv-location m-0 mt-1.5 font-mono text-[12px] text-terminal-faint">
+              {{ profile.location }}
+            </p>
+          </div>
+
+          <ul class="cv-contacts list-none m-0 p-0 flex flex-col gap-2 font-mono text-[12px] sm:text-[12.5px] lg:text-right shrink-0">
+            @for (contact of profile.contacts; track contact.label) {
+              <li class="flex lg:justify-end items-baseline gap-2.5 min-w-0">
+                <span class="text-terminal-faint uppercase tracking-wider text-[10.5px] shrink-0">{{ contact.label }}</span>
+                <a
+                  [href]="contact.href"
+                  [target]="contact.external ? '_blank' : null"
+                  [attr.rel]="contact.external ? 'noopener noreferrer' : null"
+                  class="cv-contact-link text-terminal-soft hover:text-terminal-blue transition-colors break-all"
+                >
+                  {{ contact.value }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </header>
+
+      <!-- Impact Metrics -->
+      <section class="cv-metrics-section py-6 sm:py-7 border-b border-term-dim" aria-label="Career highlights">
+        <div class="cv-metrics-grid grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          @for (metric of profile.metrics; track metric.label) {
+            <div class="cv-metric-card border border-term rounded-md px-4 py-3.5 bg-terminal-bg/40 min-w-0">
+              <div class="cv-metric-value text-[22px] sm:text-[26px] font-bold text-terminal-blue leading-tight">
+                {{ metric.value }}
+              </div>
+              <div class="cv-metric-label font-mono text-[10.5px] sm:text-[11px] text-terminal-faint mt-1">
+                {{ metric.label }}
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Professional Summary -->
+      <section class="cv-section py-7 sm:py-8 border-b border-term-dim">
+        <h3 class="cv-section-title section-label mb-3">// summary</h3>
+        <p class="cv-summary m-0 text-[14.5px] sm:text-[15.5px] leading-[1.72] text-terminal-muted max-w-[820px]">
+          {{ profile.summary }}
+        </p>
+      </section>
+
+      <!-- Work Experience -->
+      <section class="cv-section py-7 sm:py-8 border-b border-term-dim">
+        <h3 class="cv-section-title section-label mb-6">// work experience</h3>
+
+        <div class="flex flex-col gap-7 sm:gap-8">
+          @for (exp of profile.experiences; track exp.company + exp.period) {
+            <div class="cv-entry grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-2.5 lg:gap-8 pb-7 sm:pb-8 border-b border-term-dim last:border-b-0 last:pb-0">
+              <div class="min-w-0">
+                <div class="cv-period font-mono text-[11.5px] sm:text-xs text-terminal-blue">
+                  {{ exp.period }}
+                </div>
+                <h4 class="cv-entry-role m-0 mt-1.5 text-[17px] sm:text-[18.5px] font-bold text-terminal-text leading-snug">
+                  {{ exp.role }}
+                </h4>
+                <div class="cv-entry-company font-mono text-[12px] text-terminal-faint mt-1">
+                  {{ exp.company }}
+                </div>
+              </div>
+
+              <ul class="cv-bullets list-none m-0 p-0 flex flex-col gap-2">
+                @for (item of exp.achievements; track item) {
+                  <li class="flex gap-2.5 items-baseline text-[13.5px] sm:text-[14.5px] leading-[1.62] text-terminal-muted">
+                    <span class="cv-bullet-marker font-mono text-terminal-primary text-xs shrink-0">▸</span>
+                    <span class="min-w-0">{{ item }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Core Skills -->
+      <section class="cv-section py-7 sm:py-8 border-b border-term-dim">
+        <h3 class="cv-section-title section-label mb-5">// technical skills</h3>
+        <div class="cv-skills-grid grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          @for (group of profile.skills; track group.category) {
+            <div class="cv-skill-card border border-term rounded-md p-4 sm:p-5 bg-terminal-bg/30 min-w-0">
+              <h4 class="cv-skill-cat m-0 mb-3 font-mono text-[12px] uppercase tracking-[0.06em] text-terminal-text font-semibold">
+                {{ group.category }}
+              </h4>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-[11.5px]">
+                @for (skill of group.items; track skill) {
+                  <span class="cv-tag border border-term-strong text-terminal-blue px-2.5 py-1 rounded-sm">
+                    {{ skill }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Selected Projects -->
+      <section class="cv-section py-7 sm:py-8 border-b border-term-dim">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+          <h3 class="cv-section-title section-label m-0">// selected systems &amp; projects</h3>
+          <a
+            routerLink="/portfolio"
+            class="cv-no-print font-mono text-[12px] text-terminal-blue hover:text-terminal-blue-bright transition-colors"
+          >
+            full portfolio →
+          </a>
+        </div>
+
+        <div class="cv-projects-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          @for (project of profile.projects; track project.name) {
+            <div class="cv-project-card border border-term rounded-md p-4 sm:p-5 bg-terminal-bg/30 flex flex-col justify-between gap-3 min-w-0">
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="cv-project-name m-0 text-[15.5px] sm:text-[16px] font-bold text-terminal-text">
+                    {{ project.name }}
+                  </h4>
+                  <span class="font-mono text-[11px] text-terminal-faint shrink-0">{{ project.period }}</span>
+                </div>
+                <div class="font-mono text-[11.5px] text-terminal-blue mt-0.5 mb-2">
+                  {{ project.role }}
+                </div>
+                <p class="m-0 text-[13.5px] leading-[1.6] text-terminal-muted">
+                  {{ project.impact }}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10.5px] pt-1">
+                @for (tech of project.stack; track tech) {
+                  <span class="cv-tag-muted border border-term-dim text-terminal-dim px-2 py-0.5 rounded-sm">
+                    {{ tech }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Education (renders automatically when entries are added in cv.data.ts) -->
+      @if (profile.education.length > 0) {
+        <section class="cv-section py-7 sm:py-8 border-b border-term-dim">
+          <h3 class="cv-section-title section-label mb-5">// education</h3>
+          <div class="flex flex-col gap-4">
+            @for (edu of profile.education; track edu.institution + edu.period) {
+              <div class="cv-entry flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h4 class="m-0 text-[16px] font-bold text-terminal-text">{{ edu.degree }}</h4>
+                  <div class="font-mono text-[12px] text-terminal-dim mt-0.5">{{ edu.institution }}</div>
+                  @if (edu.details) {
+                    <p class="m-0 mt-1 text-[13.5px] text-terminal-muted">{{ edu.details }}</p>
+                  }
+                </div>
+                <span class="font-mono text-[11.5px] text-terminal-blue shrink-0">{{ edu.period }}</span>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Languages -->
+      <section class="cv-section pt-7 sm:pt-8">
+        <h3 class="cv-section-title section-label mb-4">// languages</h3>
+        <div class="flex flex-wrap gap-x-8 gap-y-2.5 font-mono text-[12.5px] sm:text-[13px]">
+          @for (lang of profile.languages; track lang.name) {
+            <div class="flex items-baseline gap-2">
+              <span class="text-terminal-text font-semibold">{{ lang.name }}</span>
+              <span class="text-terminal-faint">· {{ lang.proficiency }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <!-- Web-only bottom CTA -->
+  <div class="cv-no-print mt-8 sm:mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-term-dim rounded-lg px-5 sm:px-7 py-5 bg-terminal-surface/60">
+    <div class="font-mono text-[12.5px] sm:text-[13px] text-terminal-muted">
+      Interested in working together? Let's schedule a quick intro call.
+    </div>
+    <a
+      href="mailto:yuko.pangestu@gmail.com?subject=Opportunity%20for%20Yuko%20Pangestu"
+      class="font-mono text-[12.5px] sm:text-[13px] bg-terminal-primary text-white px-5 py-2.5 rounded hover:bg-terminal-primary-hover transition-colors shrink-0"
+    >
+      reach out via email →
+    </a>
+  </div>
+</main>

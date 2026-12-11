@@ -16,6 +16,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: './home', href: '#home', id: 'home' },
   { label: './portfolio', href: '/portfolio', id: 'portfolio' },
+  { label: './cv', href: '/cv', id: 'cv' },
   { label: './blog', href: '/blog', id: 'blog' },
   { label: './contact', href: '#contact', id: 'contact', modal: true },
 ];

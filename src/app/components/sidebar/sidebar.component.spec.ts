@@ -16,6 +16,7 @@ describe('SidebarComponent', () => {
     await renderSidebar();
     expect(screen.getAllByText('./home').length).toBeGreaterThan(0);
     expect(screen.getAllByText('./portfolio').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('./cv').length).toBeGreaterThan(0);
     expect(screen.getAllByText('./blog').length).toBeGreaterThan(0);
     expect(screen.getAllByText('./contact').length).toBeGreaterThan(0);
   });

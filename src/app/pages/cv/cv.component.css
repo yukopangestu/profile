@@ -1,0 +1,109 @@
+@media print {
+  .cv-page {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cv-sheet {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .cv-body {
+    padding: 0 !important;
+  }
+
+  .cv-header,
+  .cv-metrics-section,
+  .cv-section {
+    border-color: #d6dde8 !important;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+
+  .cv-header {
+    padding-top: 0 !important;
+  }
+
+  .cv-badge {
+    display: none !important;
+  }
+
+  .cv-name {
+    color: #0f172a !important;
+    font-size: 24pt !important;
+  }
+
+  .cv-role,
+  .cv-period,
+  .cv-section-title,
+  .cv-metric-value {
+    color: #1d4ed8 !important;
+  }
+
+  .cv-location,
+  .cv-entry-company,
+  .cv-metric-label {
+    color: #475569 !important;
+  }
+
+  .cv-contact-link,
+  .cv-entry-role,
+  .cv-skill-cat,
+  .cv-project-name {
+    color: #0f172a !important;
+  }
+
+  .cv-summary,
+  .cv-bullets li,
+  .cv-project-card p {
+    color: #1e293b !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .cv-bullet-marker {
+    color: #1d4ed8 !important;
+  }
+
+  .cv-metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .cv-skills-grid,
+  .cv-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .cv-metric-card,
+  .cv-skill-card,
+  .cv-project-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px !important;
+    break-inside: avoid;
+  }
+
+  .cv-tag,
+  .cv-tag-muted {
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    font-size: 8.5pt !important;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+    border-color: #e2e8f0 !important;
+    padding-bottom: 12px !important;
+  }
+
+  .cv-section {
+    break-inside: auto;
+  }
+}

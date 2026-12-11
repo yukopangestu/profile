@@ -34,10 +34,10 @@ describe('HeroSectionComponent', () => {
     expect(link).toHaveAttribute('href', '/portfolio');
   });
 
-  it('renders the experience link pointing to #experience', async () => {
+  it('renders the CV link pointing to /cv', async () => {
     await renderHero();
-    const link = screen.getByRole('link', { name: /cat experience\.md/i });
-    expect(link).toHaveAttribute('href', '#experience');
+    const link = screen.getByRole('link', { name: /open \.\/cv/i });
+    expect(link).toHaveAttribute('href', '/cv');
   });
 
   it('renders the years of experience metric chip', async () => {
