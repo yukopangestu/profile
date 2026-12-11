@@ -213,15 +213,18 @@
       aria-modal="true"
       aria-label="Contact card"
     >
-      <app-terminal-chrome title="contact.id" />
+      <div class="relative">
+        <app-terminal-chrome title="contact.id" />
 
-      <button
-        (click)="closeContactCard()"
-        class="absolute top-4 right-5 text-terminal-faint hover:text-terminal-text text-sm"
-        aria-label="Close"
-      >
-        close
-      </button>
+        <button
+          type="button"
+          (click)="closeContactCard()"
+          class="absolute top-1/2 -translate-y-1/2 right-4 text-terminal-faint hover:text-terminal-text text-[11px] leading-none transition-colors"
+          aria-label="Close"
+        >
+          close
+        </button>
+      </div>
 
       <div class="px-9 pt-9 pb-7">
         <div class="flex items-center gap-6">
@@ -269,7 +272,7 @@
       </div>
 
       <div class="px-9 pb-7">
-        <div class="h-9 w-full rounded-sm bg-[repeating-linear-gradient(90deg,#e6edf7_0px,#e6edf7_2px,transparent_2px,transparent_5px)] opacity-20"></div>
+        <div class="h-9 w-full rounded-sm bg-[repeating-linear-gradient(90deg,rgb(var(--term-text))_0px,rgb(var(--term-text))_2px,transparent_2px,transparent_5px)] opacity-20"></div>
         <div class="mt-2 text-[11px] text-terminal-faint tracking-[0.2em]">ID · YP · AUTHORIZED CONTACT</div>
       </div>
     </div>
