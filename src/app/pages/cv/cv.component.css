@@ -82,7 +82,7 @@
     gap: 10px !important;
   }
 
-  .cv-skills-grid > .cv-skill-card:last-child:nth-child(odd) {
+  .cv-skill-card-full {
     grid-column: 1 / -1 !important;
   }
 

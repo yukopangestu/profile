@@ -99,6 +99,10 @@ export const cvProfile: CvProfile = {
   experiences,
   skills: [
     {
+      category: 'AI Assisted Coding',
+      items: ['Orca', 'OMP', 'Hermes Agent'],
+    },
+    {
       category: 'Backend & Languages',
       items: ['Go', 'Java', 'PHP', 'TypeScript', 'REST APIs', 'Microservices'],
     },
@@ -120,10 +124,6 @@ export const cvProfile: CvProfile = {
         'Code Reviews',
         'Agile Delivery',
       ],
-    },
-    {
-      category: 'AI Assisted Coding',
-      items: ['Orca', 'OMP', 'Hermes Agent'],
     },
   ],
   projects: [
