@@ -39,6 +39,7 @@
 
   .cv-role,
   .cv-period,
+  .cv-subrole-period,
   .cv-section-title,
   .cv-metric-value {
     color: #1d4ed8 !important;
@@ -52,6 +53,7 @@
 
   .cv-contact-link,
   .cv-entry-role,
+  .cv-subrole-title,
   .cv-skill-cat,
   .cv-project-name {
     color: #0f172a !important;
@@ -101,6 +103,28 @@
     break-inside: avoid;
     border-color: #e2e8f0 !important;
     padding-bottom: 12px !important;
+  }
+
+  .cv-entry-grouped {
+    break-inside: auto;
+  }
+
+  .cv-subrole {
+    break-inside: avoid;
+    padding-bottom: 10px !important;
+  }
+
+  .cv-timeline-line {
+    background-color: #cbd5e1 !important;
+  }
+
+  .cv-timeline-dot {
+    border-color: #1d4ed8 !important;
+    background-color: #ffffff !important;
+  }
+
+  .cv-subrole:first-child .cv-timeline-dot {
+    background-color: #1d4ed8 !important;
   }
 
   .cv-section {

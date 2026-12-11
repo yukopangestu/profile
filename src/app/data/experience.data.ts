@@ -5,6 +5,46 @@ export interface Experience {
   achievements: string[];
 }
 
+export interface ExperienceGroup {
+  company: string;
+  period: string;
+  roles: Experience[];
+}
+
+/**
+ * Groups consecutive roles held at the same company into a single section,
+ * computing the combined tenure from the earliest start date to the latest end date.
+ */
+export function groupExperiencesByCompany(list: Experience[]): ExperienceGroup[] {
+  const groups: ExperienceGroup[] = [];
+
+  for (const exp of list) {
+    const prev = groups[groups.length - 1];
+    if (prev && prev.company === exp.company) {
+      prev.roles.push(exp);
+    } else {
+      groups.push({
+        company: exp.company,
+        period: exp.period,
+        roles: [exp],
+      });
+    }
+  }
+
+  for (const group of groups) {
+    if (group.roles.length > 1) {
+      const newest = group.roles[0].period;
+      const oldest = group.roles[group.roles.length - 1].period;
+      const start = oldest.split(/\s*[–-]\s*/)[0]?.trim() ?? oldest;
+      const endParts = newest.split(/\s*[–-]\s*/);
+      const end = endParts[endParts.length - 1]?.trim() ?? newest;
+      group.period = `${start} – ${end}`;
+    }
+  }
+
+  return groups;
+}
+
 export const experiences: Experience[] = [
   {
     role: 'Senior Product Engineer',

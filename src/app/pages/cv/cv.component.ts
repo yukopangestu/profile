@@ -3,6 +3,7 @@ import { Component, inject, OnDestroy, PLATFORM_ID, signal } from '@angular/core
 import { RouterLink } from '@angular/router';
 import { TerminalChromeComponent } from '../../components/terminal-chrome/terminal-chrome.component';
 import { cvProfile } from '../../data/cv.data';
+import { groupExperiencesByCompany } from '../../data/experience.data';
 
 @Component({
   selector: 'app-cv',
@@ -16,6 +17,7 @@ export class CvComponent implements OnDestroy {
   private copyResetTimer: ReturnType<typeof setTimeout> | null = null;
 
   profile = cvProfile;
+  experienceGroups = groupExperiencesByCompany(this.profile.experiences);
   copied = signal(false);
 
   printCv(): void {

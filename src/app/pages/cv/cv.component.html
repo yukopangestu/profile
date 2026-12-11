@@ -110,29 +110,83 @@
         <h3 class="cv-section-title section-label mb-6">// work experience</h3>
 
         <div class="flex flex-col gap-7 sm:gap-8">
-          @for (exp of profile.experiences; track exp.company + exp.period) {
-            <div class="cv-entry grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-2.5 lg:gap-8 pb-7 sm:pb-8 border-b border-term-dim last:border-b-0 last:pb-0">
-              <div class="min-w-0">
-                <div class="cv-period font-mono text-[11.5px] sm:text-xs text-terminal-blue">
-                  {{ exp.period }}
+          @for (group of experienceGroups; track group.company + group.period) {
+            @if (group.roles.length === 1) {
+              @let exp = group.roles[0];
+              <div class="cv-entry grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-2.5 lg:gap-8 pb-7 sm:pb-8 border-b border-term-dim last:border-b-0 last:pb-0">
+                <div class="min-w-0">
+                  <div class="cv-period font-mono text-[11.5px] sm:text-xs text-terminal-blue">
+                    {{ exp.period }}
+                  </div>
+                  <h4 class="cv-entry-role m-0 mt-1.5 text-[17px] sm:text-[18.5px] font-bold text-terminal-text leading-snug">
+                    {{ exp.role }}
+                  </h4>
+                  <div class="cv-entry-company font-mono text-[12px] text-terminal-faint mt-1">
+                    {{ exp.company }}
+                  </div>
                 </div>
-                <h4 class="cv-entry-role m-0 mt-1.5 text-[17px] sm:text-[18.5px] font-bold text-terminal-text leading-snug">
-                  {{ exp.role }}
-                </h4>
-                <div class="cv-entry-company font-mono text-[12px] text-terminal-faint mt-1">
-                  {{ exp.company }}
+
+                <ul class="cv-bullets list-none m-0 p-0 flex flex-col gap-2">
+                  @for (item of exp.achievements; track item) {
+                    <li class="flex gap-2.5 items-baseline text-[13.5px] sm:text-[14.5px] leading-[1.62] text-terminal-muted">
+                      <span class="cv-bullet-marker font-mono text-terminal-primary text-xs shrink-0">▸</span>
+                      <span class="min-w-0">{{ item }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            } @else {
+              <div class="cv-entry cv-entry-grouped grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-4 lg:gap-8 pb-7 sm:pb-8 border-b border-term-dim last:border-b-0 last:pb-0">
+                <div class="min-w-0">
+                  <div class="cv-period font-mono text-[11.5px] sm:text-xs text-terminal-blue">
+                    {{ group.period }}
+                  </div>
+                  <h4 class="cv-entry-role m-0 mt-1.5 text-[17px] sm:text-[18.5px] font-bold text-terminal-text leading-snug">
+                    {{ group.company }}
+                  </h4>
+                  <div class="cv-entry-company font-mono text-[12px] text-terminal-faint mt-1">
+                    {{ group.roles.length }} roles
+                  </div>
+                </div>
+
+                <div class="cv-role-timeline flex flex-col">
+                  @for (role of group.roles; track role.role + role.period; let isFirst = $first; let isLast = $last) {
+                    <div class="cv-subrole relative pl-5 pb-6 last:pb-0">
+                      @if (!isLast) {
+                        <span
+                          aria-hidden="true"
+                          class="cv-timeline-line absolute left-[4px] top-[14px] bottom-[-4px] w-px bg-terminal-border-strong"
+                        ></span>
+                      }
+                      <span
+                        aria-hidden="true"
+                        class="cv-timeline-dot absolute left-0 top-[7px] w-[9px] h-[9px] rounded-full border border-terminal-blue"
+                        [class.bg-terminal-blue]="isFirst"
+                        [class.bg-terminal-surface]="!isFirst"
+                      ></span>
+
+                      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                        <h5 class="cv-subrole-title m-0 text-[15.5px] sm:text-[16.5px] font-bold text-terminal-text leading-snug">
+                          {{ role.role }}
+                        </h5>
+                        <span class="cv-subrole-period font-mono text-[11px] sm:text-[11.5px] text-terminal-blue shrink-0">
+                          {{ role.period }}
+                        </span>
+                      </div>
+
+                      <ul class="cv-bullets list-none m-0 mt-2.5 p-0 flex flex-col gap-2">
+                        @for (item of role.achievements; track item) {
+                          <li class="flex gap-2.5 items-baseline text-[13.5px] sm:text-[14.5px] leading-[1.62] text-terminal-muted">
+                            <span class="cv-bullet-marker font-mono text-terminal-primary text-xs shrink-0">▸</span>
+                            <span class="min-w-0">{{ item }}</span>
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                  }
                 </div>
               </div>
-
-              <ul class="cv-bullets list-none m-0 p-0 flex flex-col gap-2">
-                @for (item of exp.achievements; track item) {
-                  <li class="flex gap-2.5 items-baseline text-[13.5px] sm:text-[14.5px] leading-[1.62] text-terminal-muted">
-                    <span class="cv-bullet-marker font-mono text-terminal-primary text-xs shrink-0">▸</span>
-                    <span class="min-w-0">{{ item }}</span>
-                  </li>
-                }
-              </ul>
-            </div>
+            }
           }
         </div>
       </section>

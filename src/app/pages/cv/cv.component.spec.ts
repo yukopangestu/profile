@@ -27,6 +27,13 @@ describe('CvComponent', () => {
     }
   });
 
+  it('groups consecutive Paper.id roles into a single section', async () => {
+    await renderCv();
+    expect(screen.getAllByText('Paper.id')).toHaveLength(1);
+    expect(screen.getByText('Sep 2019 – Oct 2025')).toBeInTheDocument();
+    expect(screen.getByText('3 roles')).toBeInTheDocument();
+  });
+
   it('renders all technical skill categories', async () => {
     await renderCv();
     for (const group of cvProfile.skills) {

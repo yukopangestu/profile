@@ -1,4 +1,4 @@
-import { experiences } from './experience.data';
+import { experiences, groupExperiencesByCompany } from './experience.data';
 
 describe('experiences', () => {
   it('has at least one entry', () => {
@@ -42,5 +42,17 @@ describe('experiences', () => {
     for (let i = 0; i < startYears.length - 1; i++) {
       expect(startYears[i]).toBeGreaterThanOrEqual(startYears[i + 1]);
     }
+  });
+
+  it('groups consecutive Paper.id roles into one company group with combined tenure', () => {
+    const groups = groupExperiencesByCompany(experiences);
+    const paperGroups = groups.filter(g => g.company === 'Paper.id');
+    expect(paperGroups).toHaveLength(1);
+    expect(paperGroups[0].period).toBe('Sep 2019 – Oct 2025');
+    expect(paperGroups[0].roles.map(r => r.role)).toEqual([
+      'Technical Lead',
+      'Senior Backend Engineer',
+      'Backend Engineer',
+    ]);
   });
 });
