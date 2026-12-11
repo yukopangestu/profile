@@ -32,6 +32,27 @@
   line-height: 1.5;
 }
 
+:root[data-theme='light'] .nocturne-portfolio {
+  --np-bg: #f8fafc;
+  --np-surface: #ffffff;
+  --np-text: #0f172a;
+  --np-accent: #2563eb;
+  --np-accent-300: #1d4ed8;
+  --np-accent-800: #dbeafe;
+  --np-accent-100: #1e3a8a;
+  --np-neutral-800: #cbd5e1;
+  --np-neutral-100: #334155;
+  --np-neutral-900: #f1f5f9;
+  --np-divider: color-mix(in srgb, #0f172a 12%, transparent);
+  --np-section: #e2e8f0;
+  --np-shadow-md: 0 0 0 1px #cbd5e1, 0 6px 18px rgba(15, 23, 42, 0.08);
+  --np-shadow-lg: 0 0 0 1px #93c5fd, 0 16px 40px rgba(15, 23, 42, 0.12);
+
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+    var(--np-bg);
+}
+
 .nocturne-portfolio a {
   color: inherit;
   text-decoration: none;

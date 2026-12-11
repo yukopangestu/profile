@@ -6,6 +6,64 @@
   --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
   --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-inter: 'Inter', system-ui, sans-serif;
+
+  /* Dark mode (Midnight Terminal — default) */
+  --term-bg: 6 11 22;
+  --term-surface: 11 19 34;
+  --term-alt: 8 15 29;
+  --term-blue: 91 157 255;
+  --term-blue-bright: 142 188 255;
+  --term-primary: 47 111 224;
+  --term-primary-hover: 77 141 255;
+  --term-text: 230 237 247;
+  --term-muted: 168 184 212;
+  --term-dim: 143 163 196;
+  --term-faint: 111 131 166;
+  --term-soft: 201 214 238;
+  --term-green: 61 220 132;
+  --term-dot: 38 54 90;
+
+  --term-border: rgba(88, 140, 255, 0.18);
+  --term-border-dim: rgba(88, 140, 255, 0.14);
+  --term-border-strong: rgba(88, 140, 255, 0.3);
+  --term-border-mid: rgba(88, 140, 255, 0.25);
+  --term-border-soft: rgba(88, 140, 255, 0.35);
+  --term-border-hover: rgba(88, 140, 255, 0.5);
+  --term-grid-line: rgba(88, 140, 255, 0.05);
+  --term-header-bg: rgba(6, 11, 22, 0.85);
+  --term-overlay-bg: rgba(6, 11, 22, 0.75);
+  --term-selection-bg: rgba(47, 111, 224, 0.35);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  /* Light mode (Daylight Terminal) */
+  --term-bg: 248 250 252;
+  --term-surface: 255 255 255;
+  --term-alt: 241 245 249;
+  --term-blue: 37 99 235;
+  --term-blue-bright: 29 78 216;
+  --term-primary: 37 99 235;
+  --term-primary-hover: 29 78 216;
+  --term-text: 15 23 42;
+  --term-muted: 51 65 85;
+  --term-dim: 71 85 105;
+  --term-faint: 100 116 139;
+  --term-soft: 30 41 59;
+  --term-green: 22 163 74;
+  --term-dot: 203 213 225;
+
+  --term-border: rgba(37, 99, 235, 0.18);
+  --term-border-dim: rgba(15, 23, 42, 0.1);
+  --term-border-strong: rgba(37, 99, 235, 0.32);
+  --term-border-mid: rgba(37, 99, 235, 0.24);
+  --term-border-soft: rgba(37, 99, 235, 0.32);
+  --term-border-hover: rgba(37, 99, 235, 0.55);
+  --term-grid-line: rgba(37, 99, 235, 0.06);
+  --term-header-bg: rgba(248, 250, 252, 0.88);
+  --term-overlay-bg: rgba(15, 23, 42, 0.45);
+  --term-selection-bg: rgba(37, 99, 235, 0.2);
+  color-scheme: light;
 }
 
 html {
@@ -24,14 +82,14 @@ section {
 }
 
 body {
-  background: #060b16;
-  color: #e6edf7;
+  background: rgb(var(--term-bg));
+  color: rgb(var(--term-text));
   overflow-x: clip;
 }
 
 ::selection {
-  background: rgba(47, 111, 224, 0.35);
-  color: #e6edf7;
+  background: var(--term-selection-bg);
+  color: rgb(var(--term-text));
 }
 
 /* Terminal chrome dots */
@@ -45,18 +103,18 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #26365a;
+  background: rgb(var(--term-dot));
 }
 
 .term-dot.active {
-  background: #2f6fe0;
+  background: rgb(var(--term-primary));
 }
 
 /* Subtle grid used in hero */
 .hero-grid {
   background-image:
-    linear-gradient(rgba(88, 140, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(88, 140, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(var(--term-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--term-grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -64,33 +122,50 @@ body {
 .section-label {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   font-size: 12.5px;
-  color: #5b9dff;
+  color: rgb(var(--term-blue));
   margin-bottom: 14px;
 }
 
 /* Border color utilities for rgba values Tailwind can't express cleanly */
 .border-term {
-  border-color: rgba(88, 140, 255, 0.18);
+  border-color: var(--term-border);
 }
 
 .border-term-dim {
-  border-color: rgba(88, 140, 255, 0.14);
+  border-color: var(--term-border-dim);
 }
 
 .border-term-strong {
-  border-color: rgba(88, 140, 255, 0.3);
+  border-color: var(--term-border-strong);
 }
 
 .border-term-mid {
-  border-color: rgba(88, 140, 255, 0.25);
+  border-color: var(--term-border-mid);
 }
 
 .border-term-soft {
-  border-color: rgba(88, 140, 255, 0.35);
+  border-color: var(--term-border-soft);
 }
 
 .hover\:border-term-hover:hover {
-  border-color: rgba(88, 140, 255, 0.5);
+  border-color: var(--term-border-hover);
+}
+
+/* Ensure blog prose adapts cleanly in light mode */
+:root[data-theme='light'] .prose-invert {
+  --tw-prose-invert-body: #334155;
+  --tw-prose-invert-headings: #0f172a;
+  --tw-prose-invert-lead: #475569;
+  --tw-prose-invert-links: #2563eb;
+  --tw-prose-invert-bold: #0f172a;
+  --tw-prose-invert-counters: #64748b;
+  --tw-prose-invert-bullets: #64748b;
+  --tw-prose-invert-hr: rgba(15, 23, 42, 0.12);
+  --tw-prose-invert-quotes: #334155;
+  --tw-prose-invert-quote-borders: rgba(37, 99, 235, 0.35);
+  --tw-prose-invert-code: #2563eb;
+  --tw-prose-invert-pre-code: #e2e8f0;
+  --tw-prose-invert-pre-bg: #0f172a;
 }
 
 /* Print-friendly CV output: hide site chrome and switch canvas to clean paper */

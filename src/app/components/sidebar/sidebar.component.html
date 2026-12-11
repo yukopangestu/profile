@@ -101,7 +101,40 @@
     }
   </nav>
 
-  <div class="px-6 py-5 border-t border-term-dim">
+  <div class="px-6 py-5 border-t border-term-dim flex flex-col gap-3">
+    <div
+      class="grid grid-cols-2 gap-1 p-1 rounded border border-term-dim bg-terminal-surface"
+      role="group"
+      aria-label="Theme mode"
+    >
+      <button
+        type="button"
+        (click)="theme.setTheme('light')"
+        [attr.aria-pressed]="theme.theme() === 'light'"
+        class="flex items-center justify-center gap-1.5 py-1.5 rounded-sm text-[11.5px] transition-colors"
+        [class.bg-terminal-primary]="theme.theme() === 'light'"
+        [class.text-white]="theme.theme() === 'light'"
+        [class.text-terminal-dim]="theme.theme() !== 'light'"
+        [class.hover:text-terminal-text]="theme.theme() !== 'light'"
+      >
+        <span aria-hidden="true">☀</span>
+        <span>light</span>
+      </button>
+      <button
+        type="button"
+        (click)="theme.setTheme('dark')"
+        [attr.aria-pressed]="theme.theme() === 'dark'"
+        class="flex items-center justify-center gap-1.5 py-1.5 rounded-sm text-[11.5px] transition-colors"
+        [class.bg-terminal-primary]="theme.theme() === 'dark'"
+        [class.text-white]="theme.theme() === 'dark'"
+        [class.text-terminal-dim]="theme.theme() !== 'dark'"
+        [class.hover:text-terminal-text]="theme.theme() !== 'dark'"
+      >
+        <span aria-hidden="true">☾</span>
+        <span>dark</span>
+      </button>
+    </div>
+
     <a
       href="mailto:yuko.pangestu@gmail.com"
       class="block border border-terminal-primary text-terminal-blue px-4 py-2 rounded text-center hover:bg-terminal-primary hover:text-white transition-colors"
@@ -112,7 +145,7 @@
 </aside>
 
 <!-- Mobile top bar -->
-<header class="lg:hidden sticky top-0 z-50 border-b border-term-dim bg-[rgba(6,11,22,0.85)] backdrop-blur-md font-mono text-[13px]">
+<header class="lg:hidden sticky top-0 z-50 border-b border-term-dim bg-[var(--term-header-bg)] backdrop-blur-md font-mono text-[13px]">
   <div class="flex justify-between items-center gap-4 px-5 sm:px-6 py-[18px]">
     @if (isHome()) {
       <button
@@ -130,14 +163,25 @@
       </a>
     }
 
-    <button
-      class="text-terminal-dim p-1 hover:text-terminal-text"
-      (click)="toggleMenu()"
-      aria-label="Toggle menu"
-      [attr.aria-expanded]="menuOpen()"
-    >
-      <span class="font-mono text-sm">{{ menuOpen() ? 'close' : 'menu' }}</span>
-    </button>
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        (click)="theme.toggle()"
+        class="border border-term-dim bg-terminal-surface text-terminal-dim hover:text-terminal-text px-2.5 py-1 rounded text-[11.5px] transition-colors"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      >
+        {{ theme.theme() === 'dark' ? '☀ light' : '☾ dark' }}
+      </button>
+
+      <button
+        class="text-terminal-dim p-1 hover:text-terminal-text"
+        (click)="toggleMenu()"
+        aria-label="Toggle menu"
+        [attr.aria-expanded]="menuOpen()"
+      >
+        <span class="font-mono text-sm">{{ menuOpen() ? 'close' : 'menu' }}</span>
+      </button>
+    </div>
   </div>
 
   @if (menuOpen()) {
@@ -158,7 +202,7 @@
 <!-- Contact ID card popup -->
 @if (contactCardOpen()) {
   <div
-    class="fixed inset-0 z-[70] flex items-center justify-center p-5 bg-[rgba(6,11,22,0.75)] backdrop-blur-sm"
+    class="fixed inset-0 z-[70] flex items-center justify-center p-5 bg-[var(--term-overlay-bg)] backdrop-blur-sm"
     (click)="closeContactCard()"
     role="presentation"
   >

@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { toDataURL } from 'qrcode';
 import { TerminalChromeComponent } from '../terminal-chrome/terminal-chrome.component';
+import { ThemeService } from '../../services/theme.service';
 
 interface NavItem {
   label: string;
@@ -49,6 +50,7 @@ function stripFragmentAndQuery(url: string): string {
 export class SidebarComponent {
   private router = inject(Router);
   private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly theme = inject(ThemeService);
 
   navItems = navItems;
   contactInfo = contactInfo;

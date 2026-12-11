@@ -83,4 +83,18 @@ describe('SidebarComponent', () => {
     fireEvent.click(screen.getByLabelText('Close'));
     expect(screen.queryByRole('dialog', { name: 'Contact card' })).not.toBeInTheDocument();
   });
+
+  it('switches between light and dark mode from the sidebar controls', async () => {
+    localStorage.clear();
+    document.documentElement.removeAttribute('data-theme');
+    await renderSidebar();
+
+    const lightButton = screen.getByRole('button', { name: /light/i, pressed: false });
+    fireEvent.click(lightButton);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+
+    const darkButton = screen.getByRole('button', { name: /dark/i, pressed: false });
+    fireEvent.click(darkButton);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
 });
